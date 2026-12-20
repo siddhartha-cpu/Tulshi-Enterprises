@@ -23,7 +23,7 @@ Street lighting, high masts, MV & LT lines, RCC foundations, underground cabling
 ## What the site does
 
 - **Enquiry form.** Builds a PDF of the enquiry in the visitor's browser, then sends it by WhatsApp (+91 92371 01021) or by email (tulshienterprises21@gmail.com). Nothing is stored on a server.
-- **Admin portal** at `/admin`. Add, edit and delete projects and site photos; they appear on Our Work and Site Photos. Runs on Netlify Functions (`netlify/functions/api.mjs`) and stores its data in Netlify Blobs.
+- **Admin portal** at a private address (not `/admin`, and not written in this repository). The build publishes it at the path in the Netlify environment variable `ADMIN_PATH`; without it the portal is not published. Add, edit and delete projects and site photos; they appear on Our Work and Site Photos. Runs on Netlify Functions (`netlify/functions/api.mjs`) and stores its data in Netlify Blobs.
 - **SEO.** Each page has its own title, description and keywords, Open Graph and Twitter tags, and schema.org data for the business, its services and breadcrumbs. Also included: `sitemap.xml` (pages and photos), `robots.txt` and `llms.txt`.
 - **Speed.** Images are right-sized WebP. There is one minified stylesheet and the scripts are minified and deferred. Fonts are self-hosted, with fallbacks sized to match. The projects and gallery content is built into the HTML.
 
@@ -80,6 +80,7 @@ The admin portal signs in with these Netlify environment variables (Project conf
 | `ADMIN_USERNAME` | admin sign-in name |
 | `ADMIN_PASSWORD` | admin password (choose a strong one) |
 | `ADMIN_SESSION_SECRET` | any long random text; keeps sign-ins secure |
+| `ADMIN_PATH` | the private address of the admin portal (letters, numbers, hyphens) |
 
 ## Moving to the GoDaddy domain
 

@@ -3,7 +3,6 @@
 
 User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 # AI search engines and assistants: explicitly allowed
@@ -21,7 +20,6 @@ User-agent: Amazonbot
 User-agent: meta-externalagent
 User-agent: CCBot
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 Sitemap: https://tulshienterprises.netlify.app/sitemap.xml

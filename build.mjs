@@ -4,7 +4,7 @@
 // 2. Copies the website (and nothing else) into "dist". The server code, this script and the
 //    package files stay private.
 // Run it yourself with "node build.mjs" after changing assets/js/projects.js by hand.
-import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync, existsSync, appendFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 /* ---------- 1. original projects for the admin portal ---------- */
@@ -28,7 +28,7 @@ console.log('Original projects for the admin portal: ' + list.length + ' (' + li
 
 /* ---------- 2. the website ---------- */
 const PRIVATE = new Set(['dist', 'netlify', 'node_modules', '.netlify', '.git', 'build.mjs', 'netlify.toml',
-  'package.json', 'package-lock.json', 'README.md', '.gitignore', 'vercel.json', '.htaccess', '.DS_Store', 'dev-tools']);
+  'package.json', 'package-lock.json', 'README.md', '.gitignore', 'vercel.json', '.htaccess', '.DS_Store', 'dev-tools', 'admin', '.admin-path']);
 
 rmSync('dist', { recursive: true, force: true });
 let copied = 0;
@@ -38,3 +38,25 @@ for (const name of readdirSync('.')) {
   copied++;
 }
 console.log('Website copied to dist (' + copied + ' items).');
+
+/* ---------- 3. the admin portal, at a private address ----------
+   The address is not kept in the code: it comes from the ADMIN_PATH environment variable
+   (set in Netlify) or a local, untracked .admin-path file. Without it the portal is not published. */
+const adminPath = (process.env.ADMIN_PATH || (existsSync('.admin-path') ? readFileSync('.admin-path', 'utf8') : ''))
+  .trim().replace(/^\/+|\/+$/g, '');
+rmSync('dist/assets/js/admin.js', { force: true });
+rmSync('dist/assets/css/admin.css', { force: true });
+if (!/^[a-z0-9][a-z0-9-]{5,62}$/.test(adminPath) || adminPath === 'admin') {
+  console.warn('ADMIN_PATH is not set (or not valid): the admin portal was NOT published.');
+} else {
+  const dir = 'dist/' + adminPath;
+  mkdirSync(dir, { recursive: true });
+  const html = readFileSync('admin/index.html', 'utf8')
+    .replace('/assets/css/admin.css', '/' + adminPath + '/admin.css')
+    .replace('/assets/js/admin.js', '/' + adminPath + '/admin.js');
+  writeFileSync(dir + '/index.html', html);
+  cpSync('assets/js/admin.js', dir + '/admin.js');
+  cpSync('assets/css/admin.css', dir + '/admin.css');
+  appendFileSync('dist/_headers', '\n/' + adminPath + '/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-cache\n');
+  console.log('Admin portal published at its private address.');
+}
