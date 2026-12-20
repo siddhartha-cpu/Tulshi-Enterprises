@@ -81,6 +81,18 @@ The admin portal signs in with these Netlify environment variables (Project conf
 | `ADMIN_PASSWORD` | admin password (choose a strong one) |
 | `ADMIN_SESSION_SECRET` | any long random text; keeps sign-ins secure |
 
+## Moving to the GoDaddy domain
+
+1. Netlify → project **tulshienterprises** → Domain management → **Add a domain** → enter the domain (e.g. `www.yourdomain.com`) and make it the **primary domain**.
+2. GoDaddy → My Products → the domain → **DNS**:
+   - `A` record, name `@`, value `75.2.60.5` (replace any existing `@` A record, delete GoDaddy's "Parked" record).
+   - `CNAME` record, name `www`, value `tulshienterprises.netlify.app`.
+3. Back in Netlify, wait until the domain shows as verified, then click **Verify DNS** / **Provision certificate** for HTTPS (free, usually within an hour).
+4. In this repository run `python3 dev-tools/switch-domain.py www.yourdomain.com`, redeploy, and commit. This updates canonical links, sharing tags, structured data, the sitemap and robots.txt.
+5. Add the new domain in Google Search Console and submit `https://www.yourdomain.com/sitemap.xml`.
+
+The old `tulshienterprises.netlify.app` address keeps working and sends visitors to the new domain. Admin content (projects, photos) stays as it is; the admin portal works on the new domain with the same sign-in.
+
 ## Contact
 
 M/S. Tulshi Enterprises, Plot No. 6D/1477, Malati Bhawan, Ground Floor, Sector-10, CDA, Cuttack, Odisha 753014
