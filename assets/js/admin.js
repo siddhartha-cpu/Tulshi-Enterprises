@@ -1,5 +1,5 @@
 /* =========================================================
-   M/S. Tulshi Enterprises — admin portal (/admin)
+   M/S. Tulshi Enterprises — admin portal
    Sign in, then post, edit and delete projects and gallery photos.
    The original projects are here too, and can be edited or deleted
    (and brought back) like any other post.
